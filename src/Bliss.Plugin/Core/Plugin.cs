@@ -40,14 +40,7 @@ namespace Bliss.Core
                 Core.Log.Error($"Bliss is for SPT (single-player Tarkov) only and SPT isn't loaded (missing {string.Join(", ", missing)}). Bliss stays off.");
                 return;
             }
-
-            var fika = FindFika();
-            if (fika != null)
-            {
-                Core.Log.Error($"Fika is installed ({fika}). Bliss is for single-player SPT only and stays off. Remove Fika to use Bliss.");
-                Block("Bliss is off: Fika is installed.\n\nBliss is for single-player SPT only and doesn't run alongside co-op.\nRemove Fika to use Bliss.");
-                return;
-            }
+            
 
             if (build != GameBuild)
             {
