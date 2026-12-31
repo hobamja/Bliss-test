@@ -176,9 +176,9 @@ namespace Bliss.Features.Esp
             foreach (var t in _players.Values) t.Seen = false;
             if (_selfOn != _cfg.Self.Enabled) { _selfOn = _cfg.Self.Enabled; Rescan(); }
             if (GameState.Local != null) Touch(GameState.Local, 0);
-            if (_cfg.Enemies.Enabled && GameState.CombatAllowed)
+            if (_cfg.Enemies.Enabled && !GameState.Panic)
                 foreach (var s in GameState.Players)
-                    if (s.Player != null && s.Distance <= _cfg.MaxDistance) Touch(s.Player, 1);
+                   if (s.Player != null && s.IsAI && s.Distance <= _cfg.MaxDistance) Touch(s.Player, 1);
             if (_cfg.Corpses.Enabled)
             {
                 if (Time.unscaledTime >= _nextCorpses) { _nextCorpses = Time.unscaledTime + 1f; FindCorpses(); }
