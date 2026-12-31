@@ -42,7 +42,7 @@ namespace Bliss.Features.Movement
         public override object Settings => _cfg;
         public override string MenuCard => "Movement";
 
-        private static bool Allowed => GameState.InRaid && GameState.CombatAllowed;
+        private static bool SelfAllowed => GameState.InRaid && GameState.CombatAllowed;
 
         public override void Init()
         {
@@ -133,7 +133,7 @@ namespace Bliss.Features.Movement
         }
 
         private static bool Weightless(Inventory inventory) =>
-            _cfg.NoWeight && Allowed && Bridge.Same(GameState.Local.InventoryController?.Inventory, inventory);
+            _cfg.NoWeight && SelfAllowed && Bridge.Same(GameState.Local.InventoryController?.Inventory, inventory);
 
         private sealed class TotalWeightPatch : ModulePatch
         {
@@ -351,7 +351,7 @@ namespace Bliss.Features.Movement
                 }
                 if (me == null) return;
 
-                int state = allowed ? (_cfg.NoWeight ? 1 : 0) | (_cfg.NoInertia ? 2 : 0) : 0;
+                int state = (_cfg.NoWeight && SelfAllowed ? 1 : 0) | (_cfg.NoInertia && allowed ? 2 : 0);
                 if (state != _weightState)
                 {
                     _weightState = state;
@@ -361,7 +361,7 @@ namespace Bliss.Features.Movement
                     me.Physical?.OnWeightUpdated();
                 }
 
-                if (_cfg.InfiniteStamina && allowed && me.Physical != null)
+                if (_cfg.InfiniteStamina && SelfAllowed && me.Physical != null)
                 {
                     var ph = me.Physical;
                     Fill(ph.Stamina);
