@@ -42,7 +42,7 @@ namespace Bliss.Features.Movement
         public override object Settings => _cfg;
         public override string MenuCard => "Movement";
 
-        private static bool SelfAllowed => GameState.InRaid && GameState.CombatAllowed;
+        private static bool SelfAllowed => GameState.InRaid && !GameState.Panic;
 
         public override void Init()
         {
