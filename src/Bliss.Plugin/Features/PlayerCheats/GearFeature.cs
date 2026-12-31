@@ -35,7 +35,7 @@ namespace Bliss.Features.PlayerCheats
         public override int MenuOrder => 10;
 
         private static bool Allowed => GameState.InRaid && GameState.CombatAllowed;
-        private static bool Uses => _cfg.InfiniteUses && Allowed;
+        private static bool Uses => _cfg.InfiniteUses && GameState.InRaid && !GameState.Panic;
 
         private struct Saved { public MedKitComponent Med; public float MedValue; public FoodDrinkComponent Food; public float FoodValue; }
         private static readonly Dictionary<IntPtr, Saved> _saved = new Dictionary<IntPtr, Saved>();
