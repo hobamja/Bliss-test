@@ -347,7 +347,7 @@ namespace Bliss.Features.Weapons
         {
             try
             {
-                if ((!_cfg.NoRecoil && _cfg.RecoilReduction <= 0.5f) || !GameState.CombatAllowed || !Mine(fc)) return true;
+                if ((!_cfg.NoRecoil && _cfg.RecoilReduction <= 0.5f) || !GameState.InRaid || GameState.Panic || !Mine(fc)) return true;
                 if (_cfg.NoRecoil || _cfg.RecoilReduction >= 99.5f) return false;
                 force *= 1f - _cfg.RecoilReduction / 100f;
             }
