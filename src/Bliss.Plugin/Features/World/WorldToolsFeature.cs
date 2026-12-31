@@ -124,7 +124,7 @@ namespace Bliss.Features.World
 
         private void UpdateDoors()
         {
-            if (!(_cfg.UnlockDoors || _cfg.AutoOpen) || !Allowed) return;
+            if (!(_cfg.UnlockDoors || _cfg.AutoOpen) || !GameState.InRaid || GameState.Panic) return;
             float now = Time.unscaledTime;
             if (now < _nextDoors) return;
             _nextDoors = now + 0.2f;
